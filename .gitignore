@@ -1,0 +1,9 @@
+# o seu estoque
+*.db
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+.DS_Store

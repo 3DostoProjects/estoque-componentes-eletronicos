@@ -1,0 +1,15 @@
+# Estoque de Componentes Eletrônicos: sobe o sistema com docker compose up -d --build
+# Dostoiewsky Carvalho | DostoLab Tecnologia LTDA | https://dostolab.com.br
+# Licença: veja o arquivo LICENSE
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Só este computador acessa. Para abrir na rede de casa: BIND=0.0.0.0 docker compose up -d
+      - "${BIND:-127.0.0.1}:8000:8000"
+    volumes:
+      - estoque:/data
+
+volumes:
+  estoque:
